@@ -79,7 +79,9 @@ trait TraitTagDet
             'CEST',
             'indEscala',
             'CNPJFab',
-            'vItem' //PL_010
+            'vItem',
+            'qtdCasasDecimaisqCom',
+            'qtdCasasDecimaisvCom'
         ];
         $std = $this->equilizeParameters($std, $possible);
         $identificador = "I01 prod - Item: $std->item";
@@ -238,14 +240,14 @@ trait TraitTagDet
         $this->dom->addChild(
             $prod,
             "qCom",
-            $this->conditionalNumberFormatting($std->qCom, 4),
+            $this->conditionalNumberFormatting($std->qCom, $std->qtdCasasDecimaisqCom ?? 4),
             true,
             "$identificador Quantidade Comercial do produto"
         );
         $this->dom->addChild(
             $prod,
             "vUnCom",
-            $this->conditionalNumberFormatting($std->vUnCom, 10),
+            $this->conditionalNumberFormatting($std->vUnCom, $std->qtdCasasDecimaisvCom ?? 10),
             true,
             "$identificador Valor Unitário de Comercialização do produto"
         );
